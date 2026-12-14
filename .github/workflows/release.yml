@@ -1,0 +1,54 @@
+name: Firmware release
+
+# Push a tag such as v1.0.0 to publish the firmware in docs/firmware/ as a GitHub release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify checksums
+        working-directory: docs/firmware
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: CYD Password Manager ${{ github.ref_name }}
+          body: |
+            ## Install
+
+            **Command line (recommended):** flash the merged image at `0x0`:
+
+            ```bash
+            esptool --chip esp32 --baud 460800 write-flash 0x0 espcyd-password-manager-${{ github.ref_name }}-merged.bin
+            ```
+
+            Or flash the separate parts: `bootloader.bin` at `0x1000`, `partitions.bin` at `0x8000`, `boot_app0.bin` at `0xe000`, `firmware.bin` at `0x10000`.
+
+            **Browser web installer:** serve `docs/` locally (e.g. `python -m http.server` inside `docs/`) or via GitHub Pages (requires public repo / GitHub Pro) and open in Chrome or Edge.
+
+            ## Files
+
+            | File | Flash at | Use |
+            | --- | --- | --- |
+            | `espcyd-password-manager-${{ github.ref_name }}-merged.bin` | `0x0` | Everything in one image (recommended) |
+            | `bootloader.bin` | `0x1000` | Second-stage bootloader |
+            | `partitions.bin` | `0x8000` | Partition table (`min_spiffs.csv`) |
+            | `boot_app0.bin` | `0xe000` | OTA boot data partition |
+            | `firmware.bin` | `0x10000` | Password Manager application |
+            | `SHA256SUMS.txt` | — | Checksums |
+
+            Target: ESP32 CYD (`ESP32-2432S028R`), 4 MB flash, DIO, 40 MHz. Default Master PIN: `1234`, BLE name: `CYD Vault`, Wi-Fi Portal SSID: `CYD-Vault` / `cydvault1234`.
+          files: |
+            docs/firmware/*.bin
+            docs/firmware/SHA256SUMS.txt

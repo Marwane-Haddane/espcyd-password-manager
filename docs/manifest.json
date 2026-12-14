@@ -1,0 +1,13 @@
+{
+  "name": "CYD ESP32 Password Manager",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/espcyd-password-manager-v1.0.0-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

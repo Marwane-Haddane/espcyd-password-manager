@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install CYD ESP32 Password Manager</title>
+  <meta name="description" content="Flash the CYD ESP32 Hardware Password Manager to an ESP32 Cheap Yellow Display straight from your browser.">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { --bg:#0b0f1a; --card:#121a2b; --line:#24324d; --text:#e8eefc; --muted:#93a3c2; --cyan:#00f0ff; --green:#2bd9a0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; color:var(--text); background:
+      radial-gradient(800px 400px at 85% -10%, rgba(0,240,255,.14), transparent 70%),
+      radial-gradient(700px 400px at -10% 110%, rgba(43,217,160,.12), transparent 70%), var(--bg); min-height:100vh; }
+    main { max-width:880px; margin:0 auto; padding:56px 24px 64px; }
+    .badge { font-size:14px; letter-spacing:2px; font-weight:700; color:var(--green); text-transform:uppercase; }
+    h1 { font-size:clamp(34px,6vw,56px); line-height:1.05; margin:12px 0 10px; letter-spacing:-.02em; }
+    h1 span { color:var(--cyan); }
+    .lead { color:var(--muted); font-size:18px; line-height:1.6; max-width:660px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; margin-top:28px; }
+    .install { display:flex; flex-wrap:wrap; align-items:center; gap:22px; }
+    .install p { margin:0; color:var(--muted); line-height:1.5; flex:1 1 260px; }
+    esp-web-install-button button, .btn { font:600 17px "Segoe UI", system-ui, sans-serif; background:var(--cyan); color:#07131d; border:0; border-radius:12px; padding:14px 26px; cursor:pointer; }
+    .unsupported, .not-allowed { color:#ffb4b4; }
+    h2 { font-size:20px; margin:0 0 14px; }
+    ol, ul { margin:0; padding-left:22px; line-height:1.75; color:#cdd7ec; }
+    code { background:#0b1222; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.92em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+    a { color:var(--cyan); }
+    footer { margin-top:36px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="badge">ESP32-2432S028R &bull; BLE HID + Wi-Fi Portal</div>
+  <h1>CYD <span>Password Manager</span></h1>
+  <p class="lead">A touch-enabled hardware password manager for the ESP32 Cheap Yellow Display with LittleFS vault storage, BLE keyboard auto-type, and a local Wi-Fi portal. Flash it directly — no Arduino IDE or PlatformIO needed.</p>
+
+  <section class="card install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install on my CYD</button>
+      <span slot="unsupported" class="unsupported">Your browser can't flash devices. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</span>
+      <span slot="not-allowed" class="not-allowed">Open this page over HTTPS (or localhost) to install.</span>
+    </esp-web-install-button>
+    <p>Plug the CYD into your computer with a <b>USB data cable</b>, click the button, choose its serial port and confirm. Version <b>1.0.0</b> &middot; ESP32 &middot; 4&nbsp;MB flash.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Before you start</h2>
+      <ul>
+        <li>Chrome or Edge on Windows, macOS, Linux, or ChromeOS</li>
+        <li>An ESP32 CYD (<code>ESP32-2432S028R</code>, 4 MB flash)</li>
+        <li>A USB cable that carries data, not just power</li>
+        <li>CH340 or CP210x USB driver if no serial port appears</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>After flashing</h2>
+      <ol>
+        <li>Press <b>RESET</b> on the CYD.</li>
+        <li>Tap <b>LET'S START</b> and unlock with default PIN <code>1234</code>.</li>
+        <li>Pair Bluetooth device <b>CYD Vault</b> on your PC/phone for wireless auto-type.</li>
+        <li>Or open the Wi-Fi portal (SSID <code>CYD-Vault</code> / pass <code>cydvault1234</code>) to manage credentials from your phone.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Prefer the command line?</h2>
+    <p class="lead" style="font-size:16px;margin:0 0 12px">Download the firmware files from the <a href="https://github.com/Marwane-Haddane/espcyd-password-manager/releases/latest">latest release</a>, then:</p>
+    <code style="display:block;padding:12px;white-space:pre-wrap">esptool --chip esp32 --baud 460800 write-flash 0x0 espcyd-password-manager-v1.0.0-merged.bin</code>
+  </section>
+
+  <footer>
+    Source &amp; releases: <a href="https://github.com/Marwane-Haddane/espcyd-password-manager">github.com/Marwane-Haddane/espcyd-password-manager</a> &middot;
+    Installer powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> &middot;
+    Built by Marwane Haddane
+  </footer>
+</main>
+</body>
+</html>
